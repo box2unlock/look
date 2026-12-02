@@ -1,87 +1,89 @@
-@use "sass:color";
-@use "@pierreburel/sass-rem" as rem;
-@use "../palette" as *;
+@use "sass:map";
+@use "sass:math";
 @use "../tools" as *;
 @use "../variables" as *;
 
-.look-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: rem.convert($look-spacer-2 $look-spacer);
-    gap: rem.convert($look-spacer-2);
-    border: 0;
-    border-radius: rem.convert($look-border-radius);
-    background: var(--look-color-button-background);
-    color: var(--look-color-button);
-    font-weight: bold;
-    line-height: inherit;
-    text-align: center;
-    vertical-align: middle;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: transform 0.05s ease;
-
-    #{$look-icon} {
-        color: var(--look-color-button-icon);
-    }
-
-    &:hover {
-        background: var(--look-color-button-hover);
+@layer components {
+    .look-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--look-spacer-2) var(--look-spacer);
+        gap: var(--look-spacer-2);
+        border: 0;
+        border-radius: var(--look-border-radius);
+        background: var(--look-color-button-background);
         color: var(--look-color-button);
-    }
+        font-weight: bold;
+        line-height: inherit;
+        text-align: center;
+        text-decoration: none;
+        vertical-align: middle;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: transform 0.05s ease;
 
-    &:active {
-        transform: translateY(rem.convert(2px));
-    }
-
-    &.-empty {
-        background: transparent;
-        color: var(--look-color-button-background);
-
-        #{$look-icon} {
-            color: var(--look-color-button-empty-icon);
+        #{$look-icon-classes} {
+            color: var(--look-color-button-icon);
         }
 
         &:hover {
-            background: var(--look-color-button-empty-hover);
-            color: var(--look-color-button-hover);
+            background: var(--look-color-button-hover);
+            color: var(--look-color-button);
         }
-    }
 
-    &.-small {
-        padding: rem.convert($look-spacer-4 $look-spacer-2);
-        gap: rem.convert($look-spacer-4);
-        font-size: rem.convert(14px);
-        line-height: calc($look-spacer / 14px);
-    }
+        &:active {
+            transform: translateY(rem(2px));
+        }
 
-    &.-wide {
-        display: flex;
-        width: 100%;
-    }
-}
+        &:focus-visible {
+            outline: rem(2px) solid var(--look-color-form-focus);
+            outline-offset: rem(2px);
+        }
 
-@each $cl, $color in $look-colors {
-    .look-button.-#{$cl} {
-        background: $color;
-        color: contrast-color($color);
+        &:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
 
-        #{$look-icon} {
-            @if $cl == "black" {
-                color: palette(White);
-            } @else if $cl == "white" {
-                color: palette(Black);
-            } @else {
-                color: color.adjust($color, $lightness: -20%);
+        &.-empty {
+            background: transparent;
+            color: var(--look-color-button-background);
+
+            #{$look-icon-classes} {
+                color: var(--look-color-button-empty-icon);
+            }
+
+            &:hover {
+                background: var(--look-color-button-empty-hover);
+                color: var(--look-color-button-hover);
             }
         }
 
-        &:hover {
-            @if $cl == "black" {
-                background: color.adjust(palette(Black), $lightness: 20%);
-            } @else {
-                background: color.adjust($color, $lightness: -10%);
+        &.-small {
+            padding: var(--look-spacer-4) var(--look-spacer-2);
+            gap: var(--look-spacer-4);
+            font-size: var(--look-font-size-small);
+            line-height: math.div($look-spacer, $look-font-size-small);
+        }
+
+        &.-wide {
+            display: flex;
+            width: 100%;
+        }
+    }
+
+    @each $cl in map.keys($look-decorative-colors) {
+        .look-button.-#{$cl} {
+            background: var(--look-color-#{$cl});
+            color: var(--look-color-#{$cl}-contrast);
+
+            #{$look-icon-classes} {
+                color: var(--look-color-#{$cl}-icon);
+            }
+
+            &:hover {
+                background: var(--look-color-#{$cl}-hover);
             }
         }
     }

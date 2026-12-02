@@ -1,50 +1,52 @@
-@use "@pierreburel/sass-rem" as rem;
+@use "sass:math";
+@use "../tools" as *;
 @use "../variables" as *;
 
-$look-comment-avatar-size: 2 * $look-spacer;
-$look-comment-indent: $look-comment-avatar-size + $look-spacer-2;
+$comment-avatar-size: 2 * $look-spacer;
+$comment-indent: $comment-avatar-size + $look-spacer-2;
 
-.look-comment {
-    position: relative;
-    margin-top: rem.convert($look-spacer);
-    margin-bottom: rem.convert($look-spacer);
-    padding-left: rem.convert($look-comment-indent);
-
-    > .avatar {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: rem.convert($look-comment-avatar-size);
-        height: rem.convert($look-comment-avatar-size);
-        overflow: hidden;
-
-        a,
-        img {
-            display: block;
-        }
-    }
-
-    > .header {
-        font-size: rem.convert(13px);
-        line-height: calc($look-spacer / 13px);
-    }
-
-    .look-balloon {
+@layer components {
+    .look-comment {
+        position: relative;
         margin-top: 0;
-        margin-bottom: 0;
-    }
-
-    &.-topright {
-        padding-right: rem.convert($look-comment-indent);
-        padding-left: 0;
+        margin-bottom: var(--look-spacer);
+        padding-left: rem($comment-indent);
 
         > .avatar {
-            right: 0;
-            left: auto;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: rem($comment-avatar-size);
+            height: rem($comment-avatar-size);
+            overflow: hidden;
+
+            a,
+            img {
+                display: block;
+            }
         }
 
         > .header {
-            text-align: right;
+            font-size: rem(13px);
+            line-height: math.div($look-spacer, 13px);
+        }
+
+        .look-balloon {
+            margin-bottom: 0;
+        }
+
+        &.-topright {
+            padding-right: rem($comment-indent);
+            padding-left: 0;
+
+            > .avatar {
+                right: 0;
+                left: auto;
+            }
+
+            > .header {
+                text-align: right;
+            }
         }
     }
 }

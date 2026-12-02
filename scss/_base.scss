@@ -1,178 +1,254 @@
-@use "@pierreburel/sass-rem" as rem;
 @use "variables" as *;
+@use "tools" as *;
+@use "sass:math";
+@use "sass:meta";
 
-:root {
-    --look-spacer: #{rem.convert($look-spacer)};
-    --look-spacer-2: #{rem.convert($look-spacer-2)};
-    --look-spacer-4: #{rem.convert($look-spacer-4)};
-}
-
-::selection {
-    background: var(--look-color-selection-background);
-    color: var(--look-color-selection);
-}
-
-html,
-body {
-    height: 100%;
-}
-
-body {
-    background-color: var(--look-color-background);
-    color: var(--look-color-text);
-    font-size: rem.convert($look-font-size);
-    line-height: $look-line-height;
-    font-family: $look-font-family;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-.h1,
-.h2,
-.h3,
-.h4,
-.h5,
-.h6 {
-    margin-top: rem.convert($look-spacer);
-    margin-bottom: rem.convert($look-spacer);
-    color: var(--look-color-heading);
-}
-
-h1,
-.h1 {
-    font-size: rem.convert($look-font-size-h1);
-    line-height: calc(2 * $look-spacer / $look-font-size-h1);
-    letter-spacing: -0.04em;
-}
-
-h2,
-.h2 {
-    font-size: rem.convert($look-font-size-h2);
-    line-height: calc(2 * $look-spacer / $look-font-size-h2);
-    letter-spacing: -0.035em;
-}
-
-h3,
-.h3 {
-    font-size: rem.convert($look-font-size-h3);
-    line-height: calc(2 * $look-spacer / $look-font-size-h3);
-    letter-spacing: -0.03em;
-}
-
-h4,
-.h4 {
-    font-size: rem.convert($look-font-size-h4);
-    line-height: calc($look-spacer / $look-font-size-h4);
-    letter-spacing: -0.025em;
-}
-
-h5,
-.h5 {
-    font-size: rem.convert($look-font-size-h5);
-    line-height: calc($look-spacer / $look-font-size-h5);
-    letter-spacing: -0.02em;
-}
-
-h6,
-.h6 {
-    font-size: rem.convert($look-font-size-h6);
-    line-height: calc($look-spacer / $look-font-size-h6);
-    letter-spacing: -0.015em;
-}
-
-a {
-    color: var(--look-color-link);
-    font-weight: bold;
-    text-decoration: none;
-
-    &:hover {
-        color: var(--look-color-link-hover);
-    }
-}
-
-ul {
-    list-style-type: square;
-}
-
-ul,
-ol,
-dl,
-p,
-pre {
-    margin-top: rem.convert($look-spacer);
-    margin-bottom: rem.convert($look-spacer);
-}
-
-li ol,
-li ul {
-    margin-top: 0;
-    margin-bottom: 0;
-}
-
-ul > li::marker {
-    color: var(--look-color-marker);
-}
-
-dl {
-    dd {
-        font-weight: bold;
+@layer base {
+    :root {
+        --look-spacer: #{rem($look-spacer)}; // 24px
+        --look-spacer-2: #{rem($look-spacer-2)}; // 12px
+        --look-spacer-4: #{rem($look-spacer-4)}; // 6px
+        --look-spacer-6: #{rem($look-spacer-6)}; // 4px
+        --look-border-radius: #{rem($look-border-radius)};
+        --look-font-family: #{meta.inspect($look-font-family)};
+        --look-font-family-mono: #{meta.inspect($look-font-family-mono)};
+        --look-font-size-small: #{rem($look-font-size-small)};
+        --look-font-weight-heading: #{$look-font-weight-heading};
     }
 
-    &.-inline {
-        dt,
-        dd {
-            display: inline-block;
-        }
+    :root::selection,
+    .#{$look-theme-light-class}::selection,
+    .#{$look-theme-dark-class}::selection {
+        background: var(--look-color-selection-background);
+        color: var(--look-color-selection);
+    }
 
-        dd {
-            margin-right: rem.convert($look-spacer);
-            margin-left: rem.convert($look-spacer-4);
+    html {
+        height: 100%;
+    }
+
+    body {
+        background-color: var(--look-color-body-background);
+        color: var(--look-color-body);
+        min-height: 100%;
+        font-family: var(--look-font-family);
+        font-size: rem($look-font-size);
+        line-height: $look-line-height;
+    }
+
+    a {
+        color: var(--look-color-link);
+        text-decoration: underline;
+        text-decoration-thickness: rem(1px);
+        text-decoration-color: color-mix(in srgb, currentColor 20%, transparent);
+        text-underline-offset: 0.2em;
+
+        &:hover {
+            color: var(--look-color-link-hover);
+            text-decoration-color: currentColor;
         }
     }
-}
 
-img {
-    display: inline-block;
-    max-width: 100%;
-    height: auto;
-    vertical-align: middle;
-}
+    p,
+    ul,
+    ol,
+    dl,
+    blockquote,
+    pre,
+    figure,
+    table {
+        margin-top: 0;
+        margin-bottom: var(--look-spacer);
+    }
 
-label {
-    cursor: pointer;
-}
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6 {
+        margin-top: 0;
+        margin-bottom: var(--look-spacer);
+        color: var(--look-color-heading);
+        font-weight: var(--look-font-weight-heading);
+    }
 
-pre,
-code {
-    font-family: Consolas, sans-serif;
-}
+    h1,
+    .h1 {
+        font-size: rem($look-font-size-h1);
+        line-height: math.div(2 * $look-spacer, $look-font-size-h1);
+        letter-spacing: -0.04em;
+    }
 
-pre {
-    color: var(--look-color-code);
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    padding: $look-spacer;
-    border-radius: $look-border-radius;
-    background: var(--look-color-code-background);
-}
+    h2,
+    .h2 {
+        font-size: rem($look-font-size-h2);
+        line-height: math.div(2 * $look-spacer, $look-font-size-h2);
+        letter-spacing: -0.035em;
+    }
 
-code {
-    padding: rem.convert(2px 4px);
-    border-radius: $look-border-radius;
-    background: var(--look-color-code-background);
-    color: var(--look-color-code);
-    font-size: rem.convert(14px);
-}
+    h3,
+    .h3 {
+        font-size: rem($look-font-size-h3);
+        line-height: math.div(1.5 * $look-spacer, $look-font-size-h3);
+        letter-spacing: -0.03em;
+    }
 
-pre code {
-    padding: 0;
-    border-radius: 0;
-    background: transparent;
-    color: inherit;
-    font-size: rem.convert($look-font-size);
-    line-height: $look-line-height;
+    h4,
+    .h4 {
+        font-size: rem($look-font-size-h4);
+        line-height: math.div($look-spacer, $look-font-size-h4);
+        letter-spacing: -0.025em;
+    }
+
+    h5,
+    .h5 {
+        font-size: rem($look-font-size-h5);
+        line-height: math.div($look-spacer, $look-font-size-h5);
+        letter-spacing: -0.02em;
+    }
+
+    h6,
+    .h6 {
+        font-size: rem($look-font-size-h6);
+        line-height: math.div($look-spacer, $look-font-size-h6);
+        letter-spacing: -0.015em;
+    }
+
+    hr {
+        height: 0;
+        margin: 0 0 rem($look-spacer - 1px);
+        border: 0;
+        border-top: rem(1px) solid color-mix(in srgb, currentColor 25%, transparent);
+        color: inherit;
+    }
+
+    table {
+        border-collapse: collapse;
+    }
+
+    th {
+        text-align: left;
+    }
+
+    ul,
+    ol,
+    dl,
+    p,
+    pre {
+        margin-top: 0;
+        margin-bottom: var(--look-spacer);
+    }
+
+    ul {
+        list-style-type: square;
+    }
+
+    li ol,
+    li ul {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    ul > li::marker {
+        color: var(--look-color-marker);
+    }
+
+    dl {
+        dd {
+            font-weight: bold;
+        }
+
+        &.-inline {
+            dt,
+            dd {
+                display: inline-block;
+            }
+
+            dd {
+                margin-right: var(--look-spacer);
+                margin-left: var(--look-spacer-4);
+            }
+        }
+    }
+
+    blockquote {
+        margin: 0 0 var(--look-spacer);
+        padding: var(--look-spacer-2) var(--look-spacer);
+        border-left: var(--look-spacer-6) solid var(--look-color-blockquote-border);
+        color: var(--look-color-blockquote);
+
+        @include remove-margin;
+    }
+
+    img {
+        display: inline-block;
+    }
+
+    img,
+    video,
+    canvas,
+    svg,
+    iframe {
+        max-width: 100%;
+        vertical-align: middle;
+    }
+
+    img,
+    video {
+        height: auto;
+    }
+
+    iframe {
+        border: 0;
+    }
+
+    label {
+        cursor: pointer;
+    }
+
+    pre,
+    code {
+        font-family: var(--look-font-family-mono);
+    }
+
+    pre {
+        padding: var(--look-spacer);
+        overflow-x: auto;
+        border-radius: var(--look-border-radius);
+        background: var(--look-color-code-background);
+        color: var(--look-color-code);
+        font-size: var(--look-font-size-small);
+        line-height: math.div(0.75 * $look-spacer, $look-font-size-small);
+        white-space: pre;
+        clip-path: inset(0 round var(--look-border-radius)); // border-radius does not clip the scrollbar
+
+        &:focus-visible {
+            outline: rem(2px) solid var(--look-color-form-focus);
+            outline-offset: rem(-2px); // inside, as clip-path hides anything drawn outside
+        }
+    }
+
+    code {
+        padding: rem(2px) rem(4px);
+        border-radius: var(--look-border-radius);
+        background: var(--look-color-code-background);
+        color: var(--look-color-code);
+        font-size: var(--look-font-size-small);
+    }
+
+    pre code {
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        color: inherit;
+        font-size: inherit;
+        line-height: inherit;
+    }
 }

@@ -1,44 +1,43 @@
-@use "@pierreburel/sass-rem" as rem;
 @use "../tools" as *;
 @use "../variables" as *;
 
-.look-balloon {
-    position: relative;
-    margin-top: rem.convert($look-spacer);
-    margin-bottom: rem.convert($look-spacer);
-    margin-left: rem.convert($look-spacer);
-    padding: rem.convert($look-spacer);
-    border-radius: rem.convert($look-border-radius);
-    border-top-left-radius: 0;
-    background: var(--look-color-balloon);
-
-    &::before {
-        position: absolute;
-        top: 0;
-        left: rem.convert(-1 * $look-spacer);
-        width: 0;
-        height: 0;
-        border-width: rem.convert(0 $look-spacer $look-spacer 0);
-        border-style: solid;
-        border-color: transparent var(--look-color-balloon) transparent
-            transparent;
-        content: "";
-    }
-
-    &.-topright {
-        margin-right: rem.convert($look-spacer);
-        margin-left: 0;
-        border-top-right-radius: 0;
-        border-top-left-radius: rem.convert($look-border-radius);
+@layer components {
+    .look-balloon {
+        position: relative;
+        margin-top: 0;
+        margin-bottom: var(--look-spacer);
+        margin-left: var(--look-spacer);
+        padding: var(--look-spacer);
+        border-radius: var(--look-border-radius);
+        border-top-left-radius: 0;
+        background: var(--look-color-balloon-background);
 
         &::before {
-            right: rem.convert(-1 * $look-spacer);
-            left: auto;
-            border-width: rem.convert($look-spacer $look-spacer 0 0);
-            border-color: var(--look-color-balloon) transparent transparent
-                transparent;
+            position: absolute;
+            top: 0;
+            left: calc(-1 * var(--look-spacer));
+            width: 0;
+            height: 0;
+            border-width: 0 var(--look-spacer) var(--look-spacer) 0;
+            border-style: solid;
+            border-color: transparent var(--look-color-balloon-background) transparent transparent;
+            content: "";
         }
-    }
 
-    @include remove-margin;
+        &.-topright {
+            margin-right: var(--look-spacer);
+            margin-left: 0;
+            border-top-right-radius: 0;
+            border-top-left-radius: var(--look-border-radius);
+
+            &::before {
+                right: calc(-1 * var(--look-spacer));
+                left: auto;
+                border-width: var(--look-spacer) var(--look-spacer) 0 0;
+                border-color: var(--look-color-balloon-background) transparent transparent transparent;
+            }
+        }
+
+        @include remove-margin;
+    }
 }

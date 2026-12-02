@@ -1,0 +1,6 @@
+/dist
+/node_modules
+/.idea
+/scss/vendor
+package-lock.json
+docker-compose.yml

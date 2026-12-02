@@ -1,130 +1,127 @@
 @use "sass:math";
-@use "@pierreburel/sass-rem" as rem;
+@use "../tools" as *;
 @use "../variables" as *;
 
-$look-form-field-padding: $look-spacer-2 - 1px;
+$form-field-padding: $look-spacer-2 - 1px;
 
-$look-form-hint-font-size: 14px;
+$form-hint-font-size: $look-font-size-small;
 
-$look-form-hint-line-height: $look-spacer - $look-spacer-4;
+$form-hint-line-height: $look-spacer - $look-spacer-4;
 
-$look-form-hint-padding: math.div(
-    $look-spacer - $look-form-hint-line-height,
-    2
-);
+$form-hint-padding: math.div($look-spacer - $form-hint-line-height, 2);
 
-$look-form-arrow-size: 5px;
+$form-arrow-size: 5px;
 
-$look-form-select-padding-right: $look-spacer-2 + 2 * $look-form-arrow-size +
-    $look-spacer-2;
+$form-select-padding-right: $look-spacer-2 + 2 * $form-arrow-size + $look-spacer-2;
 
-.look-form {
-    margin-top: rem.convert($look-spacer);
-    margin-bottom: rem.convert($look-spacer);
+$form-check-size: $look-spacer-2;
 
-    label {
-        display: block;
-        font-weight: bold;
-    }
+$form-check-gap: $look-spacer-4;
 
-    &.-input input,
-    &.-textarea textarea,
-    &.-select select {
-        display: block;
-        width: 100%;
-        padding: rem.convert($look-form-field-padding $look-spacer-2);
-        border: 1px solid var(--look-color-form-border);
-        border-radius: rem.convert($look-border-radius);
-        background: var(--look-color-background);
-        color: var(--look-color-text);
-        line-height: inherit;
-        transition: border-color 0.15s ease-in-out;
+$form-check-margin: math.div($look-spacer - $form-check-size, 2);
 
-        &:focus {
-            border-color: var(--look-color-form-focus);
-            outline: 0;
-        }
-    }
-
-    &.-input.-error input,
-    &.-textarea.-error textarea,
-    &.-select.-error select {
-        border-color: var(--look-color-error);
-    }
-
-    &.-textarea textarea {
-        height: rem.convert(12 * $look-spacer);
-        resize: vertical;
-    }
-
-    &.-select select {
-        appearance: none;
-        height: rem.convert(2 * $look-spacer);
-        padding: rem.convert(
-            0 $look-form-select-padding-right 0 $look-spacer-2
-        );
-        background-image:
-            linear-gradient(
-                45deg,
-                transparent 50%,
-                var(--look-color-form-hint) 50%
-            ),
-            linear-gradient(
-                135deg,
-                var(--look-color-form-hint) 50%,
-                transparent 50%
-            );
-        background-position:
-            right rem.convert($look-spacer-2 + $look-form-arrow-size) center,
-            right rem.convert($look-spacer-2) center;
-        background-size: rem.convert(
-            $look-form-arrow-size $look-form-arrow-size
-        );
-        background-repeat: no-repeat;
-    }
-
-    &.-checkbox {
-        position: relative;
+@layer components {
+    .look-form {
+        margin-top: 0;
+        margin-bottom: var(--look-spacer);
 
         label {
-            padding-left: rem.convert($look-spacer);
+            display: block;
+            font-weight: bold;
         }
 
-        input {
-            position: absolute;
-            top: rem.convert($look-spacer-6);
-            left: 0;
+        &.-input input,
+        &.-textarea textarea,
+        &.-select select {
+            display: block;
+            width: 100%;
+            padding: rem($form-field-padding) var(--look-spacer-2);
+            border: rem(1px) solid var(--look-color-form-border);
+            border-radius: var(--look-border-radius);
+            background: var(--look-color-body-background);
+            color: var(--look-color-body);
+            line-height: inherit;
+            transition: border-color 0.15s ease-in-out;
+
+            &:focus {
+                border-color: var(--look-color-form-focus);
+                outline: 0;
+            }
+        }
+
+        &.-input.-error input,
+        &.-textarea.-error textarea,
+        &.-select.-error select {
+            border-color: var(--look-color-error);
+        }
+
+        &.-textarea textarea {
+            height: calc(12 * var(--look-spacer));
+            resize: vertical;
+        }
+
+        &.-select select {
+            appearance: none;
+            height: calc(2 * var(--look-spacer));
+            padding: 0 rem($form-select-padding-right) 0 var(--look-spacer-2);
+            background-image:
+                linear-gradient(45deg, transparent 50%, var(--look-color-form-hint) 50%),
+                linear-gradient(135deg, var(--look-color-form-hint) 50%, transparent 50%);
+            background-position:
+                right rem($look-spacer-2 + $form-arrow-size) center,
+                right var(--look-spacer-2) center;
+            background-size: rem($form-arrow-size) rem($form-arrow-size);
+            background-repeat: no-repeat;
+        }
+
+        &.-checkbox,
+        &.-radio .option {
+            display: flex;
+            column-gap: rem($form-check-gap);
+            flex-wrap: wrap;
+            align-items: flex-start;
+
+            label {
+                flex: 1;
+            }
+
+            input {
+                flex-shrink: 0;
+                width: rem($form-check-size);
+                height: rem($form-check-size);
+                margin: rem($form-check-margin) 0;
+            }
+        }
+
+        &.-checkbox {
+            .hint,
+            .error {
+                flex-basis: 100%;
+                padding-left: rem($form-check-size + $form-check-gap);
+            }
+        }
+
+        &.-radio .option label {
+            font-weight: normal;
+        }
+
+        &.-file {
+            .file {
+                line-height: math.div(2 * $look-spacer, $look-font-size);
+            }
         }
 
         .hint {
-            padding-left: rem.convert($look-spacer);
+            padding-top: rem($form-hint-padding);
+            padding-bottom: rem($form-hint-padding);
+            color: var(--look-color-form-hint);
+            font-size: rem($form-hint-font-size);
+            line-height: math.div($form-hint-line-height, $form-hint-font-size);
         }
-    }
 
-    &.-file {
-        .file {
-            line-height: calc(2 * $look-spacer / $look-font-size);
+        .error {
+            color: var(--look-color-error);
+            font-weight: bold;
         }
-    }
-
-    /**
-     * A full spacer of leading is too airy once a long hint wraps, so the lines
-     * sit three quarters of a spacer apart and the block padding tops the first
-     * and last line back up to a full spacer - a single-line hint occupies
-     * exactly one spacer, as before, and keeps the vertical rhythm.
-     */
-    .hint {
-        padding-top: rem.convert($look-form-hint-padding);
-        padding-bottom: rem.convert($look-form-hint-padding);
-        color: var(--look-color-form-hint);
-        font-size: rem.convert($look-form-hint-font-size);
-        line-height: calc(
-            $look-form-hint-line-height / $look-form-hint-font-size
-        );
-    }
-
-    .error {
-        color: var(--look-color-error);
-        font-weight: bold;
     }
 }

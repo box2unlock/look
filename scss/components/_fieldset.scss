@@ -1,41 +1,47 @@
 @use "sass:math";
-@use "@pierreburel/sass-rem" as rem;
 @use "../tools" as *;
 @use "../variables" as *;
 
-.look-fieldset {
-    position: relative;
-    min-width: 0;
-    margin-top: rem.convert($look-spacer);
-    margin-right: 0;
-    margin-bottom: rem.convert($look-spacer);
-    margin-left: 0;
-    padding: rem.convert($look-spacer - 1px $look-spacer);
-    border: 1px solid var(--look-color-fieldset-border);
-    border-radius: rem.convert($look-border-radius);
+@layer components {
+    .look-fieldset {
+        position: relative;
+        min-width: 0;
+        margin-right: 0;
+        margin-bottom: var(--look-spacer);
+        margin-left: 0;
+        padding: rem($look-spacer - 1px) var(--look-spacer);
+        border: rem(1px) solid var(--look-color-fieldset-border);
+        border-radius: var(--look-border-radius);
 
-    > .legend {
-        display: block;
-        position: absolute;
-        top: rem.convert(-1 * math.div($look-spacer + 1px, 2));
-        left: 0;
-        width: 100%;
-        color: var(--look-color-fieldset);
-        font-size: rem.convert(14px);
-        line-height: calc($look-spacer / 14px);
-        text-align: center;
-        text-transform: uppercase;
+        > .legend {
+            display: block;
+            position: absolute;
+            top: rem(-1 * math.div($look-spacer + 1px, 2));
+            left: 0;
+            width: 100%;
+            color: var(--look-color-fieldset);
+            font-size: var(--look-font-size-small);
+            line-height: math.div($look-spacer, $look-font-size-small);
+            text-align: center;
+            text-transform: uppercase;
 
-        span {
-            display: inline-block;
-            padding: rem.convert(0 $look-spacer-2);
-            background: var(--look-color-background);
+            span {
+                display: inline-block;
+                padding: 0 var(--look-spacer-2);
+                background: var(--look-color-body-background);
+            }
+        }
+
+        > .legend + * {
+            margin-top: 0;
+        }
+
+        @include remove-margin;
+    }
+
+    @include mobile {
+        .look-fieldset {
+            padding: rem($look-spacer-2 - 1px) var(--look-spacer-2);
         }
     }
-
-    > .legend + * {
-        margin-top: 0;
-    }
-
-    @include remove-margin;
 }

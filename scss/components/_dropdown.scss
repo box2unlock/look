@@ -1,0 +1,51 @@
+@use "../tools" as *;
+@use "../variables" as *;
+
+@layer components {
+    .look-dropdown {
+        max-width: calc(100vw - 2 * var(--look-spacer));
+        margin: auto;
+        padding: 0;
+        overflow: auto;
+        border: rem(1px) solid var(--look-color-dropdown-border);
+        border-radius: var(--look-border-radius);
+        background: var(--look-color-dropdown-background);
+        box-shadow: 0 rem(2px) var(--look-spacer-4) rgb(0 0 0 / 8%);
+        color: var(--look-color-body);
+
+        @supports (position-area: bottom) {
+            position-area: bottom span-right;
+            position-try-fallbacks:
+                flip-inline,
+                flip-block,
+                flip-block flip-inline;
+            min-width: anchor-size(width);
+            margin: var(--look-spacer-6) 0;
+            inset: auto;
+
+            &.-end {
+                position-area: bottom span-left;
+            }
+
+            &.-top {
+                position-area: top span-right;
+            }
+
+            &.-top.-end {
+                position-area: top span-left;
+            }
+        }
+
+        &:popover-open:has(> .look-nav) {
+            display: flex;
+            flex-direction: column;
+        }
+
+        > .look-nav {
+            --look-nav-border-width: 0rem;
+            margin: 0;
+            overflow: hidden auto;
+            border-radius: 0;
+        }
+    }
+}

@@ -1,0 +1,112 @@
+@use "sass:map";
+@use "tools" as *;
+@use "variables" as *;
+
+@layer helpers {
+    ._grayscale {
+        -webkit-filter: grayscale(100%);
+        filter: grayscale(100%);
+    }
+
+    ._border-radius {
+        border-radius: var(--look-border-radius);
+    }
+
+    ._text-start {
+        text-align: left;
+    }
+
+    ._text-end {
+        text-align: right;
+    }
+
+    ._text-center {
+        text-align: center;
+    }
+
+    ._text-lowercase {
+        text-transform: lowercase;
+    }
+
+    ._text-uppercase {
+        text-transform: uppercase;
+    }
+
+    ._text-capitalize {
+        text-transform: capitalize;
+    }
+
+    ._text-nodecoration {
+        text-decoration: none;
+    }
+
+    ._text-normal {
+        font-weight: 400;
+    }
+
+    ._text-bold {
+        font-weight: 700;
+    }
+
+    ._float-start {
+        float: left;
+    }
+
+    ._float-end {
+        float: right;
+    }
+
+    ._margin-0 {
+        margin: 0;
+    }
+
+    ._margin {
+        margin: var(--look-spacer);
+    }
+
+    ._margin-x {
+        margin-right: var(--look-spacer);
+        margin-left: var(--look-spacer);
+    }
+
+    ._margin-y {
+        margin-top: var(--look-spacer);
+        margin-bottom: var(--look-spacer);
+    }
+
+    ._padding-0 {
+        padding: 0;
+    }
+
+    ._padding {
+        padding: var(--look-spacer);
+    }
+
+    ._padding-x {
+        padding-right: var(--look-spacer);
+        padding-left: var(--look-spacer);
+    }
+
+    ._padding-y {
+        padding-top: var(--look-spacer);
+        padding-bottom: var(--look-spacer);
+    }
+
+    ._display-block {
+        display: block;
+    }
+
+    ._display-inline-block {
+        display: inline-block;
+    }
+
+    ._display-none {
+        display: none;
+    }
+
+    @each $cl in map.keys($look-decorative-colors) {
+        ._color-#{$cl} {
+            color: var(--look-color-#{$cl});
+        }
+    }
+}

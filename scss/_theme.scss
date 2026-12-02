@@ -1,68 +1,25 @@
+@use "sass:color";
+@use "sass:map";
+@use "tools" as *;
 @use "variables" as *;
 
-$look-theme-light: (
-    "error": $look-color-error,
-    "text": $look-color-text,
-    "background": $look-color-background,
-    "heading": $look-color-heading,
-    "link": $look-color-link,
-    "link-hover": $look-color-link-hover,
-    "marker": $look-color-marker,
-    "button": $look-color-button,
-    "button-background": $look-color-button-background,
-    "button-icon": $look-color-button-icon,
-    "button-hover": $look-color-button-hover,
-    "button-empty-icon": $look-color-button-empty-icon,
-    "button-empty-hover": $look-color-button-empty-hover,
-    "code": $look-color-code,
-    "code-background": $look-color-code-background,
-    "selection": $look-color-selection,
-    "selection-background": $look-color-selection-background,
-    "cube-left": $look-color-cube-left,
-    "cube-right": $look-color-cube-right,
-    "cube-top": $look-color-cube-top,
-    "cube-icon-background": $look-color-cube-icon-background,
-    "balloon": $look-color-balloon,
-    "fieldset": $look-color-fieldset,
-    "fieldset-border": $look-color-fieldset-border,
-    "form-border": $look-color-form-border,
-    "form-hint": $look-color-form-hint,
-    "form-focus": $look-color-form-focus,
-    "segment-border": $look-color-segment-border,
-    "segment-background": $look-color-segment-background,
-);
+@function decorative-color-variants($colors) {
+    $variants: ();
 
-$look-theme-dark: (
-    "error": $look-color-error-dark,
-    "text": $look-color-text-dark,
-    "background": $look-color-background-dark,
-    "heading": $look-color-heading-dark,
-    "link": $look-color-link-dark,
-    "link-hover": $look-color-link-hover-dark,
-    "marker": $look-color-marker-dark,
-    "button": $look-color-button-dark,
-    "button-background": $look-color-button-background-dark,
-    "button-icon": $look-color-button-icon-dark,
-    "button-hover": $look-color-button-hover-dark,
-    "button-empty-icon": $look-color-button-empty-icon-dark,
-    "button-empty-hover": $look-color-button-empty-hover-dark,
-    "code": $look-color-code-dark,
-    "code-background": $look-color-code-background-dark,
-    "selection": $look-color-selection-dark,
-    "selection-background": $look-color-selection-background-dark,
-    "cube-left": $look-color-cube-left-dark,
-    "cube-right": $look-color-cube-right-dark,
-    "cube-top": $look-color-cube-top-dark,
-    "cube-icon-background": $look-color-cube-icon-background-dark,
-    "balloon": $look-color-balloon-dark,
-    "fieldset": $look-color-fieldset-dark,
-    "fieldset-border": $look-color-fieldset-border-dark,
-    "form-border": $look-color-form-border-dark,
-    "form-hint": $look-color-form-hint-dark,
-    "form-focus": $look-color-form-focus-dark,
-    "segment-border": $look-color-segment-border-dark,
-    "segment-background": $look-color-segment-background-dark,
-);
+    @each $name, $color in $colors {
+        $variants: map.merge(
+            $variants,
+            (
+                "#{$name}": $color,
+                "#{$name}-contrast": contrast-color($color),
+                "#{$name}-hover": color.adjust($color, $lightness: -10%),
+                "#{$name}-icon": color.adjust($color, $lightness: -20%),
+            )
+        );
+    }
+
+    @return $variants;
+}
 
 @mixin colors($theme, $color-scheme) {
     color-scheme: $color-scheme;
@@ -71,6 +28,92 @@ $look-theme-dark: (
         --look-color-#{$name}: #{$value};
     }
 }
+
+$look-theme-light: (
+    "body": $look-color-body,
+    "body-background": $look-color-body-background,
+    "heading": $look-color-heading,
+    "link": $look-color-link,
+    "link-hover": $look-color-link-hover,
+    "selection": $look-color-selection,
+    "selection-background": $look-color-selection-background,
+    "code": $look-color-code,
+    "code-background": $look-color-code-background,
+    "marker": $look-color-marker,
+    "blockquote": $look-color-blockquote,
+    "blockquote-border": $look-color-blockquote-border,
+    "success": $look-color-success,
+    "error": $look-color-error,
+    "form-border": $look-color-form-border,
+    "form-hint": $look-color-form-hint,
+    "form-focus": $look-color-form-focus,
+    "fieldset-border": $look-color-fieldset-border,
+    "fieldset": $look-color-fieldset,
+    "button": $look-color-button,
+    "button-background": $look-color-button-background,
+    "button-hover": $look-color-button-hover,
+    "button-icon": $look-color-button-icon,
+    "button-empty-hover": $look-color-button-empty-hover,
+    "button-empty-icon": $look-color-button-empty-icon,
+    "cube-left": $look-color-cube-left,
+    "cube-right": $look-color-cube-right,
+    "cube-top": $look-color-cube-top,
+    "cube-icon-background": $look-color-cube-icon-background,
+    "cube-shadow": $look-color-cube-shadow,
+    "segment-border": $look-color-segment-border,
+    "segment-background": $look-color-segment-background,
+    "segment-header-background": $look-color-segment-header-background,
+    "nav-border": $look-color-nav-border,
+    "nav-hover": $look-color-nav-hover,
+    "balloon-background": $look-color-balloon-background,
+    "dropdown-border": $look-color-dropdown-border,
+    "dropdown-background": $look-color-dropdown-background,
+);
+
+$look-theme-light: map.merge($look-theme-light, decorative-color-variants($look-decorative-colors));
+
+$look-theme-dark: (
+    "body": $look-color-body-dark,
+    "body-background": $look-color-body-background-dark,
+    "heading": $look-color-heading-dark,
+    "link": $look-color-link-dark,
+    "link-hover": $look-color-link-hover-dark,
+    "selection": $look-color-selection-dark,
+    "selection-background": $look-color-selection-background-dark,
+    "code": $look-color-code-dark,
+    "code-background": $look-color-code-background-dark,
+    "marker": $look-color-marker-dark,
+    "blockquote": $look-color-blockquote-dark,
+    "blockquote-border": $look-color-blockquote-border-dark,
+    "success": $look-color-success-dark,
+    "error": $look-color-error-dark,
+    "form-border": $look-color-form-border-dark,
+    "form-hint": $look-color-form-hint-dark,
+    "form-focus": $look-color-form-focus-dark,
+    "fieldset-border": $look-color-fieldset-border-dark,
+    "fieldset": $look-color-fieldset-dark,
+    "button": $look-color-button-dark,
+    "button-background": $look-color-button-background-dark,
+    "button-hover": $look-color-button-hover-dark,
+    "button-icon": $look-color-button-icon-dark,
+    "button-empty-hover": $look-color-button-empty-hover-dark,
+    "button-empty-icon": $look-color-button-empty-icon-dark,
+    "cube-left": $look-color-cube-left-dark,
+    "cube-right": $look-color-cube-right-dark,
+    "cube-top": $look-color-cube-top-dark,
+    "cube-icon-background": $look-color-cube-icon-background-dark,
+    "cube-shadow": $look-color-cube-shadow-dark,
+    "segment-border": $look-color-segment-border-dark,
+    "segment-background": $look-color-segment-background-dark,
+    "segment-header-background": $look-color-segment-header-background-dark,
+    "nav-border": $look-color-nav-border-dark,
+    "nav-hover": $look-color-nav-hover-dark,
+    "balloon-background": $look-color-balloon-background-dark,
+    "dropdown-border": $look-color-dropdown-border-dark,
+    "dropdown-background": $look-color-dropdown-background-dark,
+);
+
+$look-theme-dark: map.merge($look-theme-dark, decorative-color-variants($look-decorative-colors-dark));
 
 :root,
 .#{$look-theme-light-class} {
@@ -83,6 +126,6 @@ $look-theme-dark: (
 
 .#{$look-theme-light-class},
 .#{$look-theme-dark-class} {
-    background-color: var(--look-color-background);
-    color: var(--look-color-text);
+    background-color: var(--look-color-body-background);
+    color: var(--look-color-body);
 }

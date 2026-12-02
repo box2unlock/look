@@ -1,6 +1,3 @@
 {
-    "tabWidth": 4,
-    "plugins": ["prettier-plugin-css-order"],
-    "cssDeclarationSorterOrder": "smacss",
-    "cssDeclarationSorterKeepOverrides": true
+    "printWidth": 120
 }

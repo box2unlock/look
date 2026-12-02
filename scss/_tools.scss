@@ -1,8 +1,17 @@
-@use "sass:color";
 @use "sass:math";
 @use "sass:meta";
 @use "sass:string";
+@use "sass:color";
+@use "palette" as *;
 @use "variables" as *;
+
+@function rem($px, $base: 16px) {
+    @if math.unit($px) != "px" {
+        @error "rem() expects a px value, got #{$px}.";
+    }
+
+    @return math.div($px, $base) * 1rem;
+}
 
 @function brightness($color) {
     @if meta.type-of($color) != "color" {
@@ -16,27 +25,27 @@
     @return math.div($red * 0.299 + $green * 0.587 + $blue * 0.114, 255) * 100%;
 }
 
-@function contrast-color(
-    $color,
-    $dark: $look-color-contrast-dark,
-    $light: $look-color-contrast-light
-) {
+@function contrast-color($color, $dark: palette(Black), $light: palette(White)) {
     @if $color == null {
         @return null;
     }
 
     $color-brightness: brightness($color);
 
-    @if math.abs($color-brightness - brightness($light)) >
-        math.abs($color-brightness - brightness($dark))
-    {
+    @if math.abs($color-brightness - brightness($light)) > math.abs($color-brightness - brightness($dark)) {
         @return $light;
     }
 
     @return $dark;
 }
 
-@mixin remove-margin() {
+@mixin mobile {
+    @media (max-width: $look-breakpoint-mobile) {
+        @content;
+    }
+}
+
+@mixin remove-margin {
     > :first-child,
     > :first-child > :first-child {
         margin-top: 0;

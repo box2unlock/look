@@ -1,0 +1,29 @@
+services:
+
+###############################################################################
+# app
+###############################################################################
+
+    app:
+        container_name: "${COMPOSE_PROJECT_NAME}_app"
+        restart: "no"
+        init: true
+        tty: true
+        build:
+            context: .
+            dockerfile: docker/Dockerfile
+        ports:
+            - "${APP_PORT:-80}:80"
+        volumes:
+            - ".:/app"
+        networks:
+            - app
+
+###############################################################################
+# networks
+###############################################################################
+
+networks:
+    app:
+        driver: bridge
+        name: "${COMPOSE_PROJECT_NAME}_app"

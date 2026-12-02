@@ -1,54 +1,85 @@
-@use "sass:color";
+@use "sass:map";
 @use "sass:math";
-@use "@pierreburel/sass-rem" as rem;
 @use "../tools" as *;
 @use "../variables" as *;
 
-.look-segment {
-    margin-top: rem.convert($look-spacer);
-    margin-bottom: rem.convert($look-spacer);
-    overflow: hidden;
-    border: 1px solid var(--look-color-segment-border);
-    border-radius: rem.convert($look-border-radius);
-
-    > .header {
-        padding: rem.convert($look-spacer-2 $look-spacer);
+@layer components {
+    .look-segment {
+        margin-top: 0;
+        margin-bottom: var(--look-spacer);
+        overflow: hidden;
+        border-radius: var(--look-border-radius);
         background: var(--look-color-segment-background);
-        box-shadow: inset 0 -1px 0 var(--look-color-segment-border);
-    }
-
-    > .footer {
-        padding: rem.convert($look-spacer-2 $look-spacer);
-        box-shadow: inset 0 1px 0 var(--look-color-segment-border);
-    }
-
-    > .body {
-        padding: rem.convert($look-spacer - 1px $look-spacer);
-        overflow-wrap: break-word;
-
-        @include remove-margin;
-    }
-}
-
-@each $cl, $color in $look-colors {
-    $lightness: color.channel($color, "lightness", $space: hsl);
-    $tint: color.change(
-        $color,
-        $lightness: math.min(100%, $lightness + 35%),
-        $space: hsl
-    );
-
-    .look-segment.-#{$cl} {
-        border-color: $color;
 
         > .header {
-            background: $tint;
-            box-shadow: inset 0 -1px 0 $color;
-            color: contrast-color($tint);
+            padding: var(--look-spacer-2);
+            background: var(--look-color-segment-header-background);
+        }
 
-            &.-filled {
-                background: $color;
-                color: contrast-color($color);
+        > .body {
+            padding: var(--look-spacer) var(--look-spacer-2);
+            overflow-wrap: break-word;
+
+            @include remove-margin;
+        }
+
+        > .footer {
+            padding: var(--look-spacer-2);
+        }
+
+        &.-border {
+            border: rem(1px) solid var(--look-color-segment-border);
+
+            > .header {
+                box-shadow: inset 0 rem(-1px) 0 var(--look-color-segment-border);
+            }
+
+            > .footer {
+                box-shadow: inset 0 rem(1px) 0 var(--look-color-segment-border);
+            }
+
+            > .header,
+            > .footer {
+                &:first-child {
+                    padding-top: rem($look-spacer-2 - 1px);
+                }
+
+                &:last-child {
+                    padding-bottom: rem($look-spacer-2 - 1px);
+                }
+            }
+
+            > .body {
+                &:first-child {
+                    padding-top: rem($look-spacer - 1px);
+                }
+
+                &:last-child {
+                    padding-bottom: rem($look-spacer - 1px);
+                }
+            }
+        }
+    }
+
+    @each $cl in map.keys($look-decorative-colors) {
+        .look-segment.-#{$cl} {
+            background: color-mix(in srgb, var(--look-color-body-background), var(--look-color-#{$cl}) 12%);
+
+            > .header {
+                background: var(--look-color-#{$cl});
+                color: var(--look-color-#{$cl}-contrast);
+            }
+
+            &.-border {
+                border-color: var(--look-color-#{$cl});
+
+                > .header {
+                    box-shadow: inset 0 rem(-1px) 0 var(--look-color-#{$cl});
+                }
+
+                > .footer {
+                    box-shadow: inset 0 rem(1px) 0 var(--look-color-#{$cl});
+                }
             }
         }
     }

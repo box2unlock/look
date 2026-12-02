@@ -1,6 +1,6 @@
 {
     "name": "@box2unlock/look",
-    "version": "1.1.0",
+    "version": "2.0.0",
     "description": "Minimalistic CSS framework",
     "keywords": [
         "css",
@@ -20,14 +20,15 @@
         "url": "https://github.com/box2unlock/look/issues"
     },
     "author": {
-        "name": "grzesw",
+        "name": "Grzesiek W",
         "url": "https://github.com/grzesw",
-        "email": "box2unlock@xml.ovh"
+        "email": "contact@box2unlock.com"
     },
     "license": "MIT",
     "main": "dist/look.css",
     "style": "dist/look.css",
     "sass": "scss/look.scss",
+    "scss": "scss/look.scss",
     "files": [
         "dist",
         "scss",
@@ -35,23 +36,20 @@
         "LICENSE"
     ],
     "scripts": {
-        "build": "npm run css",
-        "css": "npm run css:compile && npm run css:minify && npm run css:fonts",
-        "css:fonts": "mkdir -p dist/fonts && cp -f node_modules/@fortawesome/fontawesome-free/webfonts/*.woff2 dist/fonts/",
-        "css:compile": "sass --load-path=node_modules --style=expanded --source-map --embed-sources --no-error-css scss/look.scss dist/look.css",
-        "css:minify": "sass --load-path=node_modules --style=compressed --source-map --embed-sources --no-error-css scss/look.scss dist/look.min.css",
-        "css:watch": "sass --watch --load-path=node_modules --style=expanded --source-map --embed-sources --no-error-css scss/look.scss dist/look.css",
-        "format": "prettier --write \"scss/**/*.scss\"",
-        "format:check": "prettier --check \"scss/**/*.scss\""
+        "build": "npm run build:css && npm run build:min",
+        "build:css": "sass scss/look.scss dist/look.css",
+        "build:min": "sass --style=compressed --no-source-map scss/look.scss dist/look.min.css",
+        "watch": "sass --watch scss/look.scss dist/look.css",
+        "serve": "browser-sync start --server --port 80 --files \"dist/*.css\" \"*.html\" --no-open --no-ui --no-notify",
+        "dev": "npm run build:css && concurrently --kill-others --names sass,server \"npm run watch\" \"npm run serve\"",
+        "prepublishOnly": "npm run format:check && npm run build",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
     },
     "devDependencies": {
-        "prettier": "3.9.6",
-        "prettier-plugin-css-order": "2.2.0",
+        "browser-sync": "3.0.4",
+        "concurrently": "10.0.7",
+        "prettier": "3.10.1",
         "sass": "1.102.0"
-    },
-    "dependencies": {
-        "@fortawesome/fontawesome-free": "7.3.1",
-        "@pierreburel/sass-rem": "4.1.0",
-        "modern-normalize": "3.0.1"
     }
 }
